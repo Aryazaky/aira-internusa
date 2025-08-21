@@ -100,16 +100,17 @@ return [
         'neondb' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
+            'host' => env('PGHOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
-            'database' => env('DB_DATABASE', 'neondb'),
-            'username' => env('DB_USERNAME', 'postgres'),
-            'password' => env('DB_PASSWORD', 'postgres'),
+            'database' => env('PGDATABASE', 'neondb'),
+            'username' => env('PGUSERNAME', 'postgres'),
+            'password' => env('PGPASSWORD', 'postgres'),
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',
-            'sslmode' => 'prefer',
+            'sslmode' => env('PGSSLMODE', 'require'),
+            'channel_binding' => env('PGCHANNELBINDING', 'true'),
         ],
 
         'sqlsrv' => [
